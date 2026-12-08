@@ -11,12 +11,12 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -40,15 +40,34 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const file = 'vue.config.js';
-          fs.appendFileSync(file, "\nmodule.exports.baseUrl = './';\n");
+          fs.appendFileSync(
+            'vue.config.js',
+            "\nmodule.exports.baseUrl = './';\n"
+          );
           NODE
 
       - name: Build game
+        timeout-minutes: 8
         env:
           CI: 'false'
           YARN_IGNORE_ENGINES: 'true'
-        run: npm run build
+        run: |
+          node <<'NODE'
+          const Service = require('@vue/cli-service/lib/Service');
+          const service = new Service(process.cwd());
+
+          service.run('build', { _: ['build'] }, ['build'])
+            .then(() => {
+              process.stdout.write(
+                'Build completed successfully. Exiting build process.\n',
+                () => process.exit(0)
+              );
+            })
+            .catch(error => {
+              console.error(error);
+              process.exit(1);
+            });
+          NODE
 
       - name: Verify build
         run: |
@@ -56,6 +75,7 @@ jobs:
           test -s dist/images/compiled_tileset_32x32.png
           test -s dist/compiled_dawnlike.json
           test -s dist/maps/mulberryTown.json
+          echo "All required game files verified."
 
       - name: Prepare GitHub Pages
         run: |
@@ -66,6 +86,7 @@ jobs:
             fi
           done
           touch dist/.nojekyll
+          du -sh dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
@@ -76,6 +97,7 @@ jobs:
     if: github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
 
     permissions:
       pages: write
