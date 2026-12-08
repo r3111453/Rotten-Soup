@@ -88,6 +88,35 @@ jobs:
           touch dist/.nojekyll
           du -sh dist
 
+      - name: Enable Traditional Chinese
+        run: |
+          if [ ! -s public/zh-tw.js ]; then
+            echo "::warning::Chinese translation script not found. Deploying original English version."
+            exit 0
+          fi
+
+          cp public/zh-tw.js dist/zh-tw.js
+
+          node --check dist/zh-tw.js
+
+          python3 <<'PY'
+          from pathlib import Path
+
+          path = Path("dist/index.html")
+          html = path.read_text(encoding="utf-8")
+          script = '<script defer src="./zh-tw.js"></script>'
+
+          if script not in html:
+              if "</body>" not in html:
+                  raise RuntimeError("Missing body closing tag")
+              html = html.replace("</body>", script + "\n</body>", 1)
+
+          path.write_text(html, encoding="utf-8")
+          print("Traditional Chinese enabled successfully.")
+          PY
+
+          test -s dist/zh-tw.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
