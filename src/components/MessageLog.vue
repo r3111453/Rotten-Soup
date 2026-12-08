@@ -1,11 +1,11 @@
 <template>
 	<div id="console_container">
-		<div v-for="(message, index) in messages" v-bind:key="index">
-			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{rsT(message[0])}}</b>
+		<div v-for="(message, index) in messages" v-bind:key="'message-' + index">
+			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{displayMessage(message[0])}}</b>
 		</div>
 		<!-- Temporary log item for displaying info that isn't stored (examine text, or "this is blocked")  -->
-		<div v-for="(message, index) in tempMessages" :key="index+1*-1">
-			<v-icon style="font-size: 14px;">fas fa-angle-left</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{rsT(message[0])}}</b>
+		<div v-for="(message, index) in tempMessages" :key="'temp-' + index">
+			<v-icon style="font-size: 14px;">fas fa-angle-left</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{displayMessage(message[0])}}</b>
 		</div>
 	</div>
 	<!-- <v-flex id="scroll_controls" class="text-xs-center" style="max-width: 27px">
@@ -30,6 +30,7 @@
 
 <script>
 import { Game } from '#/Game.js'
+import { translateMessage } from '../messageLogI18n.js'
 
 /* import your actions here */
 export default {
@@ -51,6 +52,9 @@ export default {
 	},
 
 	methods: {
+		displayMessage(message) {
+			return this.rsLanguage === 'zh-TW' ? translateMessage(message, value => this.rsT(value)) : message
+		},
 		getTempMessages() {
 			return this.tempMessages
 		},
@@ -103,6 +107,8 @@ export default {
 	max-height: 510px;
 	background-color: #1e1f1f;
 	font-size: 14px;
+	word-break: break-word;
+	overflow-wrap: break-word;
 	font-style: normal;
 	font-weight: normal;
 	background-color: inherit;
