@@ -2,6 +2,7 @@
 // (runtime-only or standalone) has been set in webpack.base.conf with an alias.
 
 import Vue from 'vue'
+import rsI18n from './i18n'
 import App from './App'
 import Vuetify from 'vuetify'
 import router from './router'
@@ -9,6 +10,7 @@ import 'vuetify/dist/vuetify.min.css'
 import '@fortawesome/fontawesome-free/css/all.css'
 import VueDragDrop from 'vue-drag-drop'
 
+Vue.mixin(rsI18n)
 Vue.use(Vuetify)
 Vue.use(VueDragDrop)
 

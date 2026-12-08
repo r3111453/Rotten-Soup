@@ -21,13 +21,13 @@
       <v-dialog v-model="navigateAwayModalActive" max-width="600px">
         <v-card>
           <v-card-text class="text-xs-center">
-            <h2 class="pa-1">Navigating Away</h2>
+            <h2 class="pa-1">{{rsT("Navigating Away" )}}</h2>
           </v-card-text>
-          <v-card-text>If you navigate away, you will lose your progress with this game! Are you sure you want to navigate away?</v-card-text>
+          <v-card-text>{{rsT("If you navigate away, you will lose your progress with this game! Are you sure you want to navigate away?" )}}</v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="yellow darken-4" raised @click.native="navigate(true)">Continue</v-btn>
-            <v-btn color="yellow darken-4" flat @click.native="navigate(false)">Cancel</v-btn>
+            <v-btn color="yellow darken-4" raised @click.native="navigate(true)">{{rsT("Continue" )}}</v-btn>
+            <v-btn color="yellow darken-4" flat @click.native="navigate(false)">{{rsT("Cancel" )}}</v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>

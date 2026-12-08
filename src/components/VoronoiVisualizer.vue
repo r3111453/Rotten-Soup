@@ -5,63 +5,63 @@
 				<v-card>
 					<v-toolbar color="primary">
 						<v-toolbar-title>
-							Map Generator
+							{{rsT("Map Generator" )}}
 						</v-toolbar-title>
 						<v-spacer />
 						<v-tooltip right>
 							<v-btn slot="activator" :disabled="!generated" dark icon @click.native="saveAsJSON()">
 								<v-icon>fas fa-file-download</v-icon>
 							</v-btn>
-							<span>Download this map as JSON</span>
+							<span>{{rsT("Download this map as JSON" )}}</span>
 						</v-tooltip>
 					</v-toolbar>
 					<v-container>
 						<v-layout justify-space-around>
 							<v-flex xs4>
-								<v-text-field :rules="sizeRules" prepend-icon="fa-arrows-alt-h" label="Width" v-model="width" suffix="px" />
+								<v-text-field :rules="sizeRules" prepend-icon="fa-arrows-alt-h" :label="rsT('Width')" v-model="width" suffix="px" />
 							</v-flex>
 							<v-flex xs4>
-								<v-text-field prepend-icon="fa-arrows-alt-v" label="Height" v-model="height" suffix="px" />
+								<v-text-field prepend-icon="fa-arrows-alt-v" :label="rsT('Height')" v-model="height" suffix="px" />
 							</v-flex>
 						</v-layout>
 						<v-layout align-center justify-center :style="{minWidth: width+'px', minHeight: height+'px'}">
 							<div id="pixi_canvas"></div>
 							<v-layout column v-if="!generated" align-center justify-center>
 								<v-flex md12>
-									There's nothing here yet!
+									{{rsT("There's nothing here yet!" )}}
 								</v-flex>
 							</v-layout>
 						</v-layout>
 						<v-container fluid grid-list-md>
 							<v-layout wrap align-content-center justify-space-between>
 								<v-flex xs2>
-									<v-checkbox label="Show edges" v-model="showEdges" @click.stop="rerender()" :disabled="disableShowEdges"></v-checkbox>
+									<v-checkbox :label="rsT('Show edges')" v-model="showEdges" @click.stop="rerender()" :disabled="disableShowEdges"></v-checkbox>
 								</v-flex>
 								<v-flex xs3>
-									<v-checkbox label="Rerender on Zoom" v-model="rerenderOnZoomChange"></v-checkbox>
+									<v-checkbox :label="rsT('Rerender on Zoom')" v-model="rerenderOnZoomChange"></v-checkbox>
 								</v-flex>
 								<v-flex xs6>
-									<v-slider @end="zoomBlurred()" @click:prepend="zoomIn()" @click:append="zoomOut()" :always-dirty="true" style="cursor: hand" append-icon="zoom_out" prepend-icon="zoom_in" thumb-label="always" label="Zoom" :min="minZoom" :max="maxZoom" v-model="zoom"></v-slider>
+									<v-slider @end="zoomBlurred()" @click:prepend="zoomIn()" @click:append="zoomOut()" :always-dirty="true" style="cursor: hand" append-icon="zoom_out" prepend-icon="zoom_in" thumb-label="always" :label="rsT('Zoom')" :min="minZoom" :max="maxZoom" v-model="zoom"></v-slider>
 								</v-flex>
 							</v-layout>
 							<v-layout wrap align-content-center justify-space-between>
 								<v-flex xs2>
-									<v-text-field append-icon="sync" @click:append="() => createNewSeed()" label="Seed" v-model="seed" />
+									<v-text-field append-icon="sync" @click:append="() => createNewSeed()" :label="rsT('Seed')" v-model="seed" />
 								</v-flex>
 								<v-flex xs3>
-									<v-text-field :rules="[value => !!value || 'You must give a distance between the cells!']" label="Distance between cells" v-model="distanceBetweenCells" />
+									<v-text-field :rules="[value => !!value || 'You must give a distance between the cells!']" :label="rsT('Distance between cells')" v-model="distanceBetweenCells" />
 								</v-flex>
 
 								<v-flex xs2>
-									<v-checkbox label="Islands" v-model="islands"></v-checkbox>
+									<v-checkbox :label="rsT('Islands')" v-model="islands"></v-checkbox>
 								</v-flex>
 								<v-flex xs3>
-									<v-select :disabled="!islands" label="Distance function" :items="distanceFunctions" v-model="distanceFunction"></v-select>
+									<v-select :disabled="!islands" :label="rsT('Distance function')" :items="distanceFunctions" v-model="distanceFunction"></v-select>
 								</v-flex>
 							</v-layout>
 						</v-container>
 						<v-layout>
-							<v-btn :loading="generating" :disabled="distanceBetweenCells === ''" block color="primary" @click.native="generateAndRender()">Generate Map</v-btn>
+							<v-btn :loading="generating" :disabled="distanceBetweenCells === ''" block color="primary" @click.native="generateAndRender()">{{rsT("Generate Map" )}}</v-btn>
 						</v-layout>
 					</v-container>
 				</v-card>

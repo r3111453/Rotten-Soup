@@ -3,14 +3,14 @@
         <v-layout row>
             <!-- Non-player inventory items -->
             <v-flex xs5 col>
-                <h3>Bob the NPC</h3>
+                <h3>{{rsT("Bob the NPC" )}}</h3>
                 <inventory></inventory>
             </v-flex>
             <!-- Middle functionality (?) -->
             <v-flex xs2 col></v-flex>
             <!-- Player Inventory -->
             <v-flex xs5 col>
-                <h3>Your Items</h3>
+                <h3>{{rsT("Your Items" )}}</h3>
 
                 <inventory></inventory>
             </v-flex>

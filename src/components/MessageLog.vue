@@ -1,11 +1,11 @@
 <template>
 	<div id="console_container">
 		<div v-for="(message, index) in messages" v-bind:key="index">
-			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{message[0]}}</b>
+			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{rsT(message[0])}}</b>
 		</div>
 		<!-- Temporary log item for displaying info that isn't stored (examine text, or "this is blocked")  -->
 		<div v-for="(message, index) in tempMessages" :key="index+1*-1">
-			<v-icon style="font-size: 14px;">fas fa-angle-left</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{message[0]}}</b>
+			<v-icon style="font-size: 14px;">fas fa-angle-left</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{rsT(message[0])}}</b>
 		</div>
 	</div>
 	<!-- <v-flex id="scroll_controls" class="text-xs-center" style="max-width: 27px">

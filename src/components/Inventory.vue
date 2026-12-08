@@ -73,11 +73,11 @@ code {
     <v-flex xs7 id="inventory_container">
       <v-card flat id="panel_list" class="pa-1">
         <v-layout class="pa-1">
-          <span class="headline pl-2" style="color: #535353">Inventory</span>
+          <span class="headline pl-2" style="color: #535353">{{rsT("Inventory" )}}</span>
           <v-spacer/>
-          <span class="pr-233" style="color: #535353">press
-            <code>d</code> to drop. press
-            <code>e</code> to interact
+          <span class="pr-233" style="color: #535353">{{rsT("press" )}}
+            <code>d</code> {{rsT("to drop. press" )}}
+            <code>e</code> {{rsT("to interact" )}}
           </span>
         </v-layout>
         <v-layout
@@ -100,7 +100,7 @@ code {
                 <img width="25px" height="25px" v-bind:src="getInventorySprite(item.id)">
               </v-flex>
               <v-flex class="pl-1" style="flex-grow: 1">
-                <span>{{item.name || item.type}}</span>
+                <span>{{rsT(item.name || item.type)}}</span>
               </v-flex>
             </v-layout>
           </v-card>
@@ -113,7 +113,7 @@ code {
           <div>
             <v-card flat width="475px" id="selected_item" class="pa-1">
               <v-layout class="pa-1">
-                <span class="headline pl-2" style="color: #535353">Selected Item</span>
+                <span class="headline pl-2" style="color: #535353">{{rsT("Selected Item" )}}</span>
               </v-layout>
               <v-card width="450px" class="ma-2" v-if="selectedItemSlot.item !== null">
                 <v-layout class="pa-2" wrap align-center>
@@ -125,14 +125,14 @@ code {
                     >
                   </v-flex>
                   <v-flex class="pl-12" style="flex-grow: 1">
-                    <span>{{selectedItemSlot.item.name || selectedItemSlot.item.type}}</span>
+                    <span>{{rsT(selectedItemSlot.item.name || selectedItemSlot.item.type)}}</span>
                   </v-flex>
                   <v-flex
                     style="max-width: 85px"
                     v-if="selectedItemSlot.item.cb && selectedItemSlot.item.cb.equipped"
                   >
                     <v-chip small color="#1e1f1f">
-                      <span class="white--text">equipped</span>
+                      <span class="white--text">{{rsT("equipped" )}}</span>
                     </v-chip>
                   </v-flex>
                 </v-layout>
@@ -145,14 +145,14 @@ code {
                     v-for="(chip, index) in selectedItemSlot.item.hoverInfo()"
                     :key="index"
                   >
-                    <b>{{chip.attribute}}</b>
+                    <b>{{rsT(chip.attribute)}}</b>
                     <span class="ml-1" style="height: 24px; width: 2px; background-color: #333333"/>
                     <v-tooltip top v-if="chip.value" style="z-index: 1200;">
                       <span
                         slot="activator"
                         class="pl-1 white--text text--darken-4"
-                      >{{ trimString(chip.value, 45)}}</span>
-                      {{ chip.value}}
+                      >{{trimString(rsT(chip.value), 45)}}</span>
+                      {{rsT(chip.value)}}
                     </v-tooltip>
                   </v-chip>
                 </v-layout>
@@ -164,14 +164,14 @@ code {
                     flat
                     color="yellow darken-4"
                     @click="dropSelectedItem()"
-                  >Drop</v-btn>
+                  >{{rsT("Drop" )}}</v-btn>
                   <v-btn
                     small
                     v-if="selectedItemSlot.item.getAction()"
                     class="text-xs-center"
                     color="yellow darken-4"
                     @click="useSelectedItem()"
-                  >{{selectedItemSlot.item.getAction()}}</v-btn>
+                  >{{rsT(selectedItemSlot.item.getAction())}}</v-btn>
                 </v-card-actions>
               </v-card>
             </v-card>
@@ -181,7 +181,7 @@ code {
           <div>
             <v-card flat width="475px" height="240px" id="equipment" class="pa-1">
               <v-layout class="pa-1">
-                <span class="headline pl-2" style="color: #535353">Equipment</span>
+                <span class="headline pl-2" style="color: #535353">{{rsT("Equipment" )}}</span>
               </v-layout>
               <v-layout justify-space-around align-center>
                 <v-card width="275px" height="175px" class="pa-2">

@@ -1,10 +1,10 @@
 <template>
   <v-card class="pa-4" v-if="overlayData.visible">
     <v-card-title class="display-1">
-      {{getDialogue().getTitle()}}
+      {{rsT(getDialogue().getTitle())}}
     </v-card-title>
     <v-card-text class="headline">
-      {{getDialogue().getText()}}
+      {{rsT(getDialogue().getText())}}
     </v-card-text>
     <v-card-text>
       <v-layout wrap>
@@ -19,7 +19,7 @@
                   <span class="yellow--text darken-4">{{index+1}}</span>)
                 </span>
                 <span :class="{'grey--text': choice.visited}">
-                  {{choice.text}}
+                  {{rsT(choice.text)}}
                 </span>
               </span>
             </v-flex>

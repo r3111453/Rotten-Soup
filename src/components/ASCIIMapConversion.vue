@@ -6,7 +6,7 @@
     </v-layout>
     <!-- <v-card-actions>
         <v-spacer/>
-        <v-text-field class="mr-2" style="max-width: 40px" label="Floor" v-model="level"></v-text-field>
+        <v-text-field class="mr-2" style="max-width: 40px" :label="rsT('Floor')" v-model="level"></v-text-field>
         <v-btn flat color="yellow darken-4" @click.native="createDungeon()">Generate</v-btn>
       </v-card-actions> -->
     <!-- </v-card> -->

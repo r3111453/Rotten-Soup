@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-tooltip bottom align-center>
-      <span>Settings</span>
+      <span>{{rsT("Settings" )}}</span>
       <v-btn small flat icon color="yellow darken-4" slot="activator" @click.stop="toolDialog=true">
         <v-icon small>fa-cog</v-icon>
       </v-btn>
@@ -9,11 +9,15 @@
     <v-dialog v-model="toolDialog" max-width="400px">
       <v-card style="background-color: #1e1f1f">
         <v-card-text class="text-xs-center">
-          <h2>Settings</h2>
+          <h2>{{rsT("Settings" )}}</h2>
         </v-card-text>
         <v-card-text>
+          <v-layout row align-center justify-space-between>
+            <v-flex>{{rsT("Language")}}</v-flex>
+            <v-btn small flat color="yellow darken-4" @click.stop="rsToggleLanguage()">{{rsLanguage === 'zh-TW' ? 'English' : '繁體中文'}}</v-btn>
+          </v-layout>
           <v-layout row>
-            <v-flex>1.5x Zoom (May cause screen jittering)</v-flex>
+            <v-flex>{{rsT("1.5x Zoom (May cause screen jittering)" )}}</v-flex>
             <span>
               <v-switch color="yellow darken-4" v-model="zoomedIn"></v-switch>
             </span>
@@ -25,7 +29,7 @@
             </span>
           </v-layout>-->
           <v-layout row>
-            <v-flex>Show HP Bars*</v-flex>
+            <v-flex>{{rsT("Show HP Bars*" )}}</v-flex>
             <span>
               <v-switch
                 color="yellow darken-4"
@@ -36,7 +40,7 @@
           </v-layout>
 
           <v-layout row>
-            <v-flex>Enable attacking animations*</v-flex>
+            <v-flex>{{rsT("Enable attacking animations*" )}}</v-flex>
             <span>
               <v-switch
                 color="yellow darken-4"
@@ -47,9 +51,9 @@
           </v-layout>
         </v-card-text>
         <v-card-actions>
-          <small>* may cause performance issues</small>
+          <small>{{rsT("* may cause performance issues" )}}</small>
           <v-spacer></v-spacer>
-          <v-btn color="yellow darken-4" flat @click.stop="toolDialog=false">Close</v-btn>
+          <v-btn color="yellow darken-4" flat @click.stop="toolDialog=false">{{rsT("Close" )}}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

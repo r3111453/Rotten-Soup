@@ -10,25 +10,25 @@
 				<v-btn slot="activator" active-class="" @click.native="backToGame()" icon ripple>
 					<v-icon>fa-gamepad</v-icon>
 				</v-btn>
-				<span>Play the game!</span>
+				<span>{{rsT("Play the game!" )}}</span>
 			</v-tooltip>
 			<v-tooltip top>
 				<v-btn slot="activator" active-class="" to="/voronoi" icon ripple>
 					<v-icon>map</v-icon>
 				</v-btn>
-				<span>Map Generator</span>
+				<span>{{rsT("Map Generator" )}}</span>
 			</v-tooltip>
 			<v-tooltip top>
 				<v-btn slot="activator" target="_blank" href="https://github.com/Larkenx/Rotten-Soup" icon ripple>
 					<v-icon>fab fa-github</v-icon>
 				</v-btn>
-				<span>The source code</span>
+				<span>{{rsT("The source code" )}}</span>
 			</v-tooltip>
 			<v-tooltip top>
 				<v-btn slot="activator" target="_blank" href="https://twitter.com/stevenlarken" icon ripple>
 					<v-icon>fab fa-twitter</v-icon>
 				</v-btn>
-				<span>Tweet tweet!</span>
+				<span>{{rsT("Tweet tweet!" )}}</span>
 			</v-tooltip>
 		</v-footer>
 	</v-app>

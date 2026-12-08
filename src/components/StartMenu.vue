@@ -28,12 +28,13 @@
   <v-container fluid grid-list-xl>
     <v-layout row>
       <v-flex xs12>
-        <h2>Welcome to Rotten Soup</h2>
+        <h2>{{rsT("Welcome to Rotten Soup" )}}</h2>
+        <v-btn small flat color="yellow darken-4" @click.stop="rsToggleLanguage()">{{rsLanguage === 'zh-TW' ? 'English' : '繁體中文'}}</v-btn>
       </v-flex>
     </v-layout>
     <v-layout row>
       <v-flex>
-        <h3>Select your hero by clicking on the character you want to play</h3>
+        <h3>{{rsT("Select your hero by clicking on the character you want to play" )}}</h3>
       </v-flex>
     </v-layout>
     <v-layout row wrap>
@@ -43,8 +44,8 @@
           <!-- Class name and short description  -->
           <v-layout row>
             <div>
-              <h3>{{sprite.name}}</h3>
-              <p>{{sprite.description}}</p>
+              <h3>{{rsT(sprite.name)}}</h3>
+              <p>{{rsT(sprite.description)}}</p>
             </div>
           </v-layout>
           <!--  Class abilities and stats-->
@@ -71,7 +72,7 @@
           </v-layout>-->
           <!-- Possible sprites player can choose to play  -->
           <v-layout row>
-            <h5>Characters</h5>
+            <h5>{{rsT("Characters" )}}</h5>
           </v-layout>
           <v-layout row>
             <v-flex class="mr-2 ml-2" xs1 v-for="id in sprite.sprites" :key="id">

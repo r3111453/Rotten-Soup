@@ -39,7 +39,7 @@ code {
 			<v-flex>
 				<v-card flat id="active_spell" height="250px" class="pa-1">
 					<v-layout class="pa-1">
-						<span class="headline pl-2" style="color: #535353">Active Spell</span>
+						<span class="headline pl-2" style="color: #535353">{{rsT("Active Spell" )}}</span>
 					</v-layout>
 					<v-layout wrap justify-space-around>
 						<v-card class="ma-2 pa-2" width="300px">
@@ -53,7 +53,7 @@ code {
 									</v-flex>
 								</v-layout>
 								<v-layout justify-center align-center column fill-height>
-									<span class="pa-1">{{spell.hoverInfo}}</span>
+									<span class="pa-1">{{rsT(spell.hoverInfo)}}</span>
 								</v-layout>
 							</v-layout>
 						</v-card>
@@ -65,11 +65,11 @@ code {
       <v-flex>
         <v-card flat id="spellbook" height="750px" class="pa-1">
           <v-layout class="pa-1">
-            <span class="headline pl-2" style="color: #535353">Spellbook</span>
+            <span class="headline pl-2" style="color: #535353">{{rsT("Spellbook" )}}</span>
             <v-spacer/>
-            <span class="pr-233" style="color: #535353">press
-              <code>e</code> or
-              <code>⏎</code> to set active spell
+            <span class="pr-233" style="color: #535353">{{rsT("press" )}}
+              <code>e</code> {{rsT("or" )}}
+              <code>⏎</code> {{rsT("to set active spell" )}}
             </span>
           </v-layout>
           <v-layout wrap>
@@ -92,18 +92,18 @@ code {
                       >
                     </v-flex>
                     <v-flex style="flex-grow: 1">
-                      <span>{{spell.name}}</span>
+                      <span>{{rsT(spell.name)}}</span>
                     </v-flex>
                   </v-layout>
                   <v-layout justify-center align-center column fill-height>
-                    <span class="pa-2">{{spell.hoverInfo}}</span>
+                    <span class="pa-2">{{rsT(spell.hoverInfo)}}</span>
                   </v-layout>
                   <v-card-actions>
                     <v-chip
                       small
                       style="color: white"
                       color="#1e1f1f"
-                    >{{spell.manaCost}} mana points</v-chip>
+                    >{{spell.manaCost}} {{rsT('mana points')}}</v-chip>
                     <v-spacer/>
                     <v-btn
                       v-if="!isActiveSpell(spell)"
@@ -111,8 +111,8 @@ code {
                       flat
                       color="yellow darken-4"
                       @click.native="setActiveSpell(spell)"
-                    >Select Spell</v-btn>
-                    <v-btn v-else disabled small flat color="yellow darken-4">Active Spell</v-btn>
+                    >{{rsT("Select Spell" )}}</v-btn>
+                    <v-btn v-else disabled small flat color="yellow darken-4">{{rsT("Active Spell" )}}</v-btn>
                   </v-card-actions>
                 </v-layout>
               </v-card>

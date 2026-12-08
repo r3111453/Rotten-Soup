@@ -48,10 +48,10 @@ div.v-expansion-panel__header {
 						<img width="25px" height="25px" v-bind:src="getInventorySprite(item.id)">
 					</div>
 					<div>
-						<span class="pl-2">{{item.name || item.type}}</span>
+						<span class="pl-2">{{rsT(item.name || item.type)}}</span>
 					</div>
 					<div style="flex-grow: 1">
-						<span class="pl-2" style="color: #636363">{{item.cb && item.cb.equipped ? '[equipped]' : ''}}</span>
+						<span class="pl-2" style="color: #636363">{{item.cb && item.cb.equipped ? rsT('[equipped]') : ''}}</span>
 					</div>
 				</v-layout>
 				<v-card>
@@ -61,14 +61,14 @@ div.v-expansion-panel__header {
 					<div v-if="shouldRenderInPanelBody(item.hoverInfo())">
 						<v-chip small class="text-xs-center mr-2" style="color: white" color="#1e1f1f" v-for="(chip, index) in item.hoverInfo()" :key="index">
 							<b>
-								{{chip.attribute}}
+								{{rsT(chip.attribute)}}
 							</b>
 							<span class="ml-1" style="height: 24px; width: 2px; background-color: #333333" />
 							<v-tooltip top v-if="chip.value">
 								<span slot="activator" class="pl-1 white--text text--darken-4">
-									{{trimString(chip.value, 55)}}
+									{{trimString(rsT(chip.value), 55)}}
 								</span>
-								{{chip.value}}
+								{{rsT(chip.value)}}
 							</v-tooltip>
 						</v-chip>
 					</div>
@@ -77,11 +77,11 @@ div.v-expansion-panel__header {
 						<div style="overflow-x: auto" v-if="!shouldRenderInPanelBody(item.hoverInfo())">
 							<v-chip small class="text-xs-center mr-2" style="color: white" color="#1e1f1f" v-for="(chip, index) in item.hoverInfo()" :key="index">
 								<b>
-									{{chip.attribute}}
+									{{rsT(chip.attribute)}}
 								</b>
 								<span class="ml-1" style="height: 24px; width: 2px; background-color: #333333" />
 								<span class="pl-1 white--text text--darken-4" v-if="chip.value">
-									{{chip.value}}
+									{{rsT(chip.value)}}
 								</span>
 							</v-chip>
 						</div>
@@ -108,10 +108,10 @@ div.v-expansion-panel__header {
 					<img v-bind:src="getInventorySprite(item.id)">
 				</div>
 				<div style="">
-					<span class="pl-2">{{item.name || item.type}}</span>
+					<span class="pl-2">{{rsT(item.name || item.type)}}</span>
 				</div>
 				<div style="flex-grow: 1">
-					<span class="pl-2" style="color: #636363">{{item.cb && item.cb.equipped ? '[equipped]' : ''}}</span>
+					<span class="pl-2" style="color: #636363">{{item.cb && item.cb.equipped ? rsT('[equipped]') : ''}}</span>
 				</div>
 			</v-layout>
 		</v-flex>
@@ -119,7 +119,7 @@ div.v-expansion-panel__header {
 			<v-card v-if="selectedItemSlot.item !== null" :width="contextMenuWidth">
 				<v-card-title>
 					<v-layout justify-center>
-						<span>{{selectedItemSlot.item.name || selectedItemSlot.item.type}}</span>
+						<span>{{rsT(selectedItemSlot.item.name || selectedItemSlot.item.type)}}</span>
 					</v-layout>
 				</v-card-title>
 				<v-layout class="pa-4" justify-flex-start align-center>

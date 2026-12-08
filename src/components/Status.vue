@@ -1,15 +1,15 @@
 <template>
 	<v-container class="pa-0 ma-0">
 		<v-layout row>
-			<v-flex md7><b>Current Weapon</b></v-flex>
-			<v-flex md5>{{getCurrentWeapon().name }}</v-flex>
+			<v-flex md7><b>{{rsT("Current Weapon" )}}</b></v-flex>
+			<v-flex md5>{{rsT(getCurrentWeapon().name)}}</v-flex>
 		</v-layout>
 		<v-layout row>
-			<v-flex md7><b>Armor Value</b></v-flex>
+			<v-flex md7><b>{{rsT("Armor Value" )}}</b></v-flex>
 			<v-flex md5>{{getDefence()}}</v-flex>
 		</v-layout>
 		<v-layout row>
-			<v-flex md7><b>Damage Value</b></v-flex>
+			<v-flex md7><b>{{rsT("Damage Value" )}}</b></v-flex>
 			<v-flex md5>{{getDamageRange()}}</v-flex>
 		</v-layout>
 

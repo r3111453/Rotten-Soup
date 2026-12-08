@@ -27,7 +27,7 @@
         </div>
       </v-layout>
     </v-card>
-    <p class="text-xs-center ma-0">{{item.getAction()}} {{item.type}}</p>
+    <p class="text-xs-center ma-0">{{rsT(item.getAction())}} {{rsT(item.type)}}</p>
   </v-tooltip>
   <v-card v-else width="40px" height="40px">
     <v-layout column justify-center align-center fill-height>

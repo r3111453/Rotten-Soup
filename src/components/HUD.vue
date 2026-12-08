@@ -3,25 +3,25 @@
 		<v-flex xs12>
 			<v-layout wrap align-center justify-space-between style="font-size: 14px;">
 				<v-flex xs5>
-					<b>HP:</b>
+					<b>{{rsT("HP:" )}}</b>
 				</v-flex>
 				<v-flex xs7 class="text-xs-left pl-2">
 					<b :style="getHPStyling()">{{getHP()}} </b>/ {{getMaxHP()}}
 				</v-flex>
 				<v-flex xs5>
-					<b>Magic:</b>
+					<b>{{rsT("Magic:" )}}</b>
 				</v-flex>
 				<v-flex xs7 class="text-xs-left pl-2">
 					{{getMana()}} / {{getMaxMana()}}
 				</v-flex>
 				<v-flex xs5>
-					<b>Location:</b>
+					<b>{{rsT("Location:" )}}</b>
 				</v-flex>
 				<v-flex xs7 class="text-xs-left pl-2">
-					{{getCurrentLevel().capitalize()}}
+					{{rsT(getCurrentLevel().capitalize())}}
 				</v-flex>
 				<v-flex xs5 v-if="getCurrentLevelDepth() > 0">
-					<b>Floor:</b>
+					<b>{{rsT("Floor:" )}}</b>
 				</v-flex>
 				<v-flex xs7 class="text-xs-left pl-2" v-if="getCurrentLevelDepth() > 0">
 					{{getCurrentLevelDepth()}}
