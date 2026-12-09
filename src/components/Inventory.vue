@@ -1,4 +1,6 @@
 <style>
+.rs-item-name { overflow-wrap: break-word; word-break: break-word; }
+
 .selected_item {
 	/* background-color: #294646 !important; */
 	border-radius: 2px;
@@ -100,7 +102,7 @@ code {
                 <img width="25px" height="25px" v-bind:src="getInventorySprite(item.id)">
               </v-flex>
               <v-flex class="pl-1" style="flex-grow: 1">
-                <span>{{rsT(item.name || item.type)}}</span>
+                <span class="rs-item-name">{{rsT(item.name || item.type)}}</span>
               </v-flex>
             </v-layout>
           </v-card>
@@ -125,7 +127,7 @@ code {
                     >
                   </v-flex>
                   <v-flex class="pl-12" style="flex-grow: 1">
-                    <span>{{rsT(selectedItemSlot.item.name || selectedItemSlot.item.type)}}</span>
+                    <span class="rs-item-name">{{rsT(selectedItemSlot.item.name || selectedItemSlot.item.type)}}</span>
                   </v-flex>
                   <v-flex
                     style="max-width: 85px"

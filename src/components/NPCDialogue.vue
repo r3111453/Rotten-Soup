@@ -1,5 +1,5 @@
 <template>
-  <v-card class="pa-4" v-if="overlayData.visible">
+  <v-card class="pa-4 rs-npc-dialogue" v-if="overlayData.visible">
     <v-card-title class="display-1">
       {{rsT(getDialogue().getTitle())}}
     </v-card-title>
@@ -49,6 +49,15 @@ export default {
 </script>
 
 <style lang="css">
+.rs-npc-dialogue {
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+}
+.rs-npc-dialogue .headline { line-height: 1.5 !important; }
+.rs-npc-dialogue .dialogue_choice,
+.rs-npc-dialogue .selected_dialogue_choice { min-width: 0; }
+
 .dialogue_choice {
 	padding: 10px;
 	border: 2px solid #4f4f4f;

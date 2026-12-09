@@ -1,4 +1,5 @@
 import Vue from 'vue'
+import content from './zhTwContent.js'
 
 // Presentation-only localization. The original game data and IDs are unchanged.
 const dictionary = {
@@ -172,6 +173,10 @@ const dictionary = {
 }
 const lookup = Object.create(null)
 Object.keys(dictionary).forEach(key => { lookup[key.toLowerCase()] = dictionary[key] })
+Object.keys(content).forEach(key => {
+  const normalized = key.toLowerCase()
+  if (lookup[normalized] === undefined) lookup[normalized] = content[key]
+})
 const key = 'rotten-soup-language'
 let initial = 'zh-TW'
 try { if (localStorage.getItem(key) === 'en') initial = 'en' } catch (error) {}
@@ -183,7 +188,14 @@ export default {
     rsT(value) {
       if (state.language !== 'zh-TW' || typeof value !== 'string') return value
       const translated = lookup[value.toLowerCase()]
-      return translated === undefined ? value : translated
+      if (translated !== undefined) return translated
+      let match = /^(\d+) tiles?$/i.exec(value)
+      if (match) return `${match[1]} 格`
+      match = /^\+(\d+) STR for (\d+) moves?$/i.exec(value)
+      if (match) return `力量 +${match[1]}，持續 ${match[2]} 次行動`
+      match = /^(.+) corpse$/i.exec(value)
+      if (match && lookup[match[1].toLowerCase()] !== undefined) return `${lookup[match[1].toLowerCase()]}的屍體`
+      return value
     },
     rsToggleLanguage() {
       state.language = state.language === 'zh-TW' ? 'en' : 'zh-TW'

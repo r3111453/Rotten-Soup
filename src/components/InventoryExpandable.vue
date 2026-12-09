@@ -87,14 +87,10 @@ div.v-expansion-panel__header {
 						</div>
 						<v-spacer />
 						<v-btn small class="text-xs-center" flat color="yellow darken-4" @click="dropSelectedItem()">
-							<span style="border-bottom: 1px solid #f57f17">D</span>
-							<span style="padding-bottom: 1px">rop</span>
+							<span>{{rsT('Drop')}} (D)</span>
 						</v-btn>
 						<v-btn small v-if="item.getAction()" class="text-xs-center" color="yellow darken-4" @click="useSelectedItem()">
-							<span style="border-bottom: 1px solid #fff">
-								{{item.getAction().slice(0,1)}}
-							</span>
-							<span style="padding-bottom: 1px">{{item.getAction().substring(1)}}</span>
+							<span>{{rsT(item.getAction())}} (E)</span>
 						</v-btn>
 					</v-card-actions>
 				</v-card>
