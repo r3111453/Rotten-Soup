@@ -148,7 +148,7 @@ export default {
 			overlay.style.position = 'fixed'
 			overlay.style.right = '0'
 			overlay.style.zIndex = '1000000'
-			overlay.innerHTML = 'FPS: -'
+			overlay.innerHTML = '每秒影格（FPS）：-'
 			document.body.appendChild(overlay)
 
 			lastCount = window.mozPaintCount
@@ -159,7 +159,7 @@ export default {
 
 				curCount = window.mozPaintCount
 				curTime = performance.now()
-				overlay.innerHTML = 'FPS: ' + (((curCount - lastCount) / (curTime - lastTime)) * 1000).toFixed(2)
+				overlay.innerHTML = '每秒影格（FPS）：' + (((curCount - lastCount) / (curTime - lastTime)) * 1000).toFixed(2)
 				lastCount = curCount
 				lastTime = curTime
 				setTimeout(timeoutFun, 1000)
