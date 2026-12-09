@@ -171,9 +171,10 @@ const dictionary = {
   "mana points": "點魔力"
 }
 const lookup = Object.create(null)
-Object.keys(dictionary).forEach(key => { lookup[key.toLowerCase()] = dictionary[key] })
+const normalizeKey = value => value.trim().replace(/\s+/g, ' ').toLowerCase()
+Object.keys(dictionary).forEach(key => { lookup[normalizeKey(key)] = dictionary[key] })
 Object.keys(content).forEach(key => {
-  const normalized = key.toLowerCase()
+  const normalized = normalizeKey(key)
   if (lookup[normalized] === undefined) lookup[normalized] = content[key]
 })
 document.documentElement.lang = 'zh-TW'
@@ -182,7 +183,7 @@ export default {
   methods: {
     rsT(value) {
       if (typeof value !== 'string') return value
-      const translated = lookup[value.toLowerCase()]
+      const translated = lookup[normalizeKey(value)]
       const normalized = value.trim().replace(/\s+/g, ' ')
       if (translated !== undefined) return translated
       const normalizedTranslation = lookup[normalized.toLowerCase()]
@@ -193,6 +194,12 @@ export default {
       if (match) return `力量 +${match[1]}，持續 ${match[2]} 次行動`
       match = /^(.+) corpse$/i.exec(normalized)
       if (match && lookup[match[1].toLowerCase()] !== undefined) return `${lookup[match[1].toLowerCase()]}的屍體`
+      match = /^Damage:\s*(\d+\s*-\s*\d+)(?:\s+Range:\s*(\d+))?$/i.exec(normalized)
+      if (match) return `傷害：${match[1]}${match[2] ? ` 射程：${match[2]}` : ''}`
+      match = /^Quantity:\s*(\d+)$/i.exec(normalized)
+      if (match) return `數量：${match[1]}`
+      match = /^Effect:\s*\+(\d+) STR for (\d+) moves?$/i.exec(normalized)
+      if (match) return `效果：力量 +${match[1]}，持續 ${match[2]} 次行動`
       return value
     }
   }

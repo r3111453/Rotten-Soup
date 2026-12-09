@@ -7,7 +7,7 @@
     <!-- <v-card-actions>
         <v-spacer/>
         <v-text-field class="mr-2" style="max-width: 40px" :label="rsT('Floor')" v-model="level"></v-text-field>
-        <v-btn flat color="yellow darken-4" @click.native="createDungeon()">Generate</v-btn>
+        <v-btn flat color="yellow darken-4" @click.native="createDungeon()">{{rsT("Generate")}}</v-btn>
       </v-card-actions> -->
     <!-- </v-card> -->
   </v-container>

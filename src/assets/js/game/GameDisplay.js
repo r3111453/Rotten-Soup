@@ -448,7 +448,16 @@ export default class GameDisplay {
 		let cx = renderer.width / 2
 		let cy = renderer.height / 2
 		// let barLength = renderer.width / 2
-		let text = new PIXI.Text(`Loading ${resource.name}... ${Math.floor(loader.progress)}%`, {
+		// Localize the loading label only; resource names and loading logic stay unchanged.
+		const resourceLabels = {
+			spritesheet: '遊戲圖像', textureAtlas: '圖塊資料',
+			mulberryTown: '桑樹鎮', mulberryForest: '桑樹森林',
+			mulberryGraveyard: '桑樹墓園', lichLair: '巫妖巢穴',
+			lootGoblinLair: '掠寶哥布林巢穴'
+		}
+		const ruin = /^ruins-(\d+)$/.exec(resource.name)
+		const resourceLabel = ruin ? `遺跡 ${ruin[1]}` : (resourceLabels[resource.name] || resource.name)
+		let text = new PIXI.Text(`載入中：${resourceLabel}… ${Math.floor(loader.progress)}%`, {
 			fill: 0xffffff,
 			fontSize: 16,
 			fontFamily: ['Source Code Pro', 'Menlo', 'Consolas'],
