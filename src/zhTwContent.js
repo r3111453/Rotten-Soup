@@ -1,4 +1,4 @@
-// V0.5: presentation-only translations; game data and identifiers remain unchanged.
+// V0.6: presentation-only translations; game data and identifiers remain unchanged.
 export default {
   "Bartender": "酒保",
   "Drunken Dwarf": "醉酒矮人",
@@ -310,5 +310,33 @@ export default {
   "escape": "Esc",
   "tab": "Tab",
   "Numpad-0": "數字鍵盤 0",
-  "No action": "無可用操作"
+  "No action": "無可用操作",
+  "Message log": "訊息紀錄",
+  "Your inventory is empty.": "背包目前沒有物品。",
+  "Select an item to view details.": "選擇物品以查看詳細資訊。",
+  "No spells learned yet.": "尚未學會任何魔法。",
+  "D: Drop · E / Enter: Use or equip": "D：丟棄｜E／Enter：使用或裝備",
+  "E / Enter: Set active spell": "E／Enter：設定目前魔法",
+  "Up / Down: Select · E / Enter: Confirm · 1–9: Choose directly": "↑／↓：選擇｜E／Enter：確認｜1–9：直接選項",
+  "Head": "頭部",
+  "Ammo": "彈藥",
+  "Weapon": "武器",
+  "Torso": "胸部",
+  "Legs": "腿部",
+  "Empty equipment slot": "空裝備欄",
+  "Select a character sprite to begin.": "點選角色圖像即可開始。",
+  "Use a ladder (stand on it first)": "使用梯子（先站在梯子上）",
+  "Choose a dialogue option": "選擇對話選項",
+  "Confirm or use the selected item / spell": "確認／使用物品／設定目前魔法",
+  "Confirm ranged attack or spell": "確認遠程攻擊或施法",
+  "Cycle visible enemies while targeting": "瞄準時切換視野內敵人",
+  "Open the help screen": "開啟操作教學",
+  "Shift + /": "Shift ＋ /",
+  "Cancel targeting / close inventory or spellbook": "取消瞄準／關閉背包或魔法書",
+  "D (inventory)": "D（背包）",
+  "E / Enter (menus)": "E／Enter（選單）",
+  "1–9 (dialogue)": "1–9（對話）",
+  "Tab / = / (targeting)": "Tab／=／/（瞄準）",
+  "Enter / . / Numpad 5 (targeting)": "Enter／.／數字鍵盤 5（瞄準）",
+  "Drop the selected item": "丟棄選取的物品"
 }

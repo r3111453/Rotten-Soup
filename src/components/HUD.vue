@@ -18,7 +18,7 @@
 					<b>{{rsT("Location:" )}}</b>
 				</v-flex>
 				<v-flex xs7 class="text-xs-left pl-2">
-					{{rsT(getCurrentLevel().capitalize())}}
+					{{rsT(getCurrentLevel())}}
 				</v-flex>
 				<v-flex xs5 v-if="getCurrentLevelDepth() > 0">
 					<b>{{rsT("Floor:" )}}</b>
@@ -39,8 +39,9 @@
 			</v-layout>
 		</v-flex>
 		<v-flex xs12 class="mt-2" style="flex-grow: 1;">
-			<v-layout fill-height wrap style="font-size: 14px;">
-				<message-log></message-log>
+			<v-layout column style="font-size: 14px;">
+				<div class="rs-log-heading">{{rsT('Message log')}}</div>
+				<message-log class="rs-hud-log"></message-log>
 			</v-layout>
 		</v-flex>
 		<v-flex xs12 style="align-self: flex-end">
@@ -119,6 +120,9 @@ export default {
 </script>
 
 <style scoped>
+#hud_container .rs-hud-log { min-height: 486px; max-height: 486px; }
+.rs-log-heading { width: 100%; color: #e0e0e0; font-size: 13px; font-weight: 600; padding: 2px 0 4px; }
+#hud_container .text-xs-left { overflow-wrap: break-word; }
 #hud_container {
 	color: white;
 	font-size: 13px;

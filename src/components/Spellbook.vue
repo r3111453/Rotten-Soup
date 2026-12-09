@@ -1,4 +1,12 @@
 <style>
+.rs-spell-heading { min-height: 42px; color: #dedede; }
+.rs-spell-hint { color: #c4c4c4; font-size: 13px; line-height: 1.5; }
+.rs-spell-grid > .flex { display: flex; min-width: 0; }
+.rs-spell-card { display: flex; flex-direction: column; flex: 1 1 auto; max-width: 100%; min-width: 0; }
+.rs-spell-card-body { flex: 1 1 auto; }
+.rs-spell-description-area { flex: 1 1 auto; min-width: 0; }
+.rs-spell-actions { flex-wrap: wrap; margin-top: auto; }
+.rs-spell-actions .v-btn { min-width: 88px; }
 #spellbook {
 	background-color: #303030;
 	overflow-y: auto;
@@ -67,24 +75,23 @@ code {
     <v-layout justify-space-between>
       <v-flex>
         <v-card flat id="spellbook" height="750px" class="pa-1">
-          <v-layout class="pa-1">
-            <span class="headline pl-2" style="color: #535353">{{rsT("Spellbook" )}}</span>
+          <v-layout class="pa-1 rs-spell-heading" wrap align-center>
+            <span class="headline pl-2">{{rsT('Spellbook')}}</span>
             <v-spacer/>
-            <span class="pr-233" style="color: #535353">{{rsT("press" )}}
-              <code>e</code> {{rsT("or" )}}
-              <code>⏎</code> {{rsT("to set active spell" )}}
-            </span>
+            <span class="rs-spell-hint">{{rsT('E / Enter: Set active spell')}}</span>
+            <v-btn small flat color="yellow darken-4" @click.stop="closeSpellbook()">{{rsT('Close')}} (Esc)</v-btn>
           </v-layout>
-          <v-layout wrap>
+          <div v-if="spells.length === 0" class="pa-3 rs-spell-hint">{{rsT('No spells learned yet.')}}</div>
+          <v-layout wrap class="rs-spell-grid">
             <v-flex xs4 v-for="(spell, index) in spells" :key="index">
               <v-card
-                class="ma-2 pa-3"
+                class="ma-2 pa-3 rs-spell-card"
                 width="300px"
                 min-height="200px"
                 :class="{selected_spell: spell === selectedSpellSlot.spell, unselected_spell: spell !== selectedSpellSlot.spell}"
                 @click.native="selectSpellAtIndex(index)"
               >
-                <v-layout fill-height column>
+                <v-layout fill-height column class="rs-spell-card-body">
                   <v-layout wrap align-content-center align-center justify-center>
                     <v-flex>
                       <img
@@ -98,10 +105,10 @@ code {
                       <span>{{rsT(spell.name)}}</span>
                     </v-flex>
                   </v-layout>
-                  <v-layout justify-center align-center column fill-height>
+                  <v-layout justify-center align-center column class="rs-spell-description-area">
                     <span class="pa-2 rs-spell-description">{{rsT(spell.hoverInfo)}}</span>
                   </v-layout>
-                  <v-card-actions>
+                  <v-card-actions class="rs-spell-actions">
                     <v-chip
                       small
                       style="color: white"
@@ -139,6 +146,7 @@ export default {
 		}
 	},
 	methods: {
+		closeSpellbook() { Game.closeGameOverlayScreen() },
 		getSpellSplashArt(school, name) {
 			return `images/spells/${school}/${name}.png`
 		},

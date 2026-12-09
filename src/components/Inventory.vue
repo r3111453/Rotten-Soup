@@ -1,4 +1,9 @@
 <style>
+.rs-panel-heading { min-height: 42px; color: #dedede; }
+.rs-panel-hint { color: #c4c4c4; font-size: 13px; line-height: 1.5; overflow-wrap: break-word; }
+#selected_item .v-card__actions .v-btn { min-width: 80px; }
+#selected_item .v-chip { max-width: 100%; }
+#selected_item .v-chip__content { max-width: 100%; overflow: hidden; }
 .rs-item-name { overflow-wrap: break-word; word-break: break-word; }
 
 .selected_item {
@@ -74,14 +79,13 @@ code {
   <v-layout justify-space-between style="max-height: 750px; min-height: 750px;">
     <v-flex xs7 id="inventory_container">
       <v-card flat id="panel_list" class="pa-1">
-        <v-layout class="pa-1">
-          <span class="headline pl-2" style="color: #535353">{{rsT("Inventory" )}}</span>
+        <v-layout class="pa-1 rs-panel-heading" wrap align-center>
+          <span class="headline pl-2">{{rsT('Inventory')}}</span>
           <v-spacer/>
-          <span class="pr-233" style="color: #535353">{{rsT("press" )}}
-            <code>d</code> {{rsT("to drop. press" )}}
-            <code>e</code> {{rsT("to interact" )}}
-          </span>
+          <span class="rs-panel-hint">{{rsT('D: Drop · E / Enter: Use or equip')}}</span>
+          <v-btn small flat color="yellow darken-4" @click.stop="closeInventory()">{{rsT('Close')}} (Esc)</v-btn>
         </v-layout>
+        <div v-if="inventory.length === 0" class="pa-3 rs-panel-hint">{{rsT('Your inventory is empty.')}}</div>
         <v-layout
           v-for="(index, row) in Math.ceil(inventory.length / 3)"
           :key="row"
@@ -111,12 +115,13 @@ code {
     </v-flex>
     <v-flex xs5 justify-center>
       <v-layout column class="pa-0" fill-height>
-        <v-layout class="mb-2" justify-center style="max-height: 325px">
+        <v-layout class="mb-2" justify-center style="max-height: 325px; overflow-y: auto;">
           <div>
             <v-card flat width="475px" id="selected_item" class="pa-1">
               <v-layout class="pa-1">
-                <span class="headline pl-2" style="color: #535353">{{rsT("Selected Item" )}}</span>
+                <span class="headline pl-2" style="color: #dedede">{{rsT("Selected Item" )}}</span>
               </v-layout>
+              <div v-if="!selectedItemSlot.item" class="pa-3 rs-panel-hint">{{rsT('Select an item to view details.')}}</div>
               <v-card width="450px" class="ma-2" v-if="selectedItemSlot.item !== null">
                 <v-layout class="pa-2" wrap align-center>
                   <v-flex>
@@ -183,7 +188,7 @@ code {
           <div>
             <v-card flat width="475px" height="240px" id="equipment" class="pa-1">
               <v-layout class="pa-1">
-                <span class="headline pl-2" style="color: #535353">{{rsT("Equipment" )}}</span>
+                <span class="headline pl-2" style="color: #dedede">{{rsT("Equipment" )}}</span>
               </v-layout>
               <v-layout justify-space-around align-center>
                 <v-card width="275px" height="175px" class="pa-2">
@@ -200,7 +205,7 @@ code {
 					<div>
 						<v-card flat width="475px" height="180px" id="status" class="pa-1">
 							<v-layout class="pa-1">
-								<span class="headline pl-2" style="color: #535353">Status</span>
+								<span class="headline pl-2" style="color: #dedede">Status</span>
 							</v-layout>
 							<v-layout style="overflow-y: auto; max-height: 140px" class="pa-1">
 								<status />
@@ -285,6 +290,7 @@ export default {
 		// )
 	},
 	methods: {
+		closeInventory() { Game.closeGameOverlayScreen() },
 		getInventorySprite(id) {
 			return `images/inventory_sprites/${id}.png`
 		},

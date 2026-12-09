@@ -1,4 +1,9 @@
 <style>
+.rs-character-grid > .flex { display: flex; min-width: 0; }
+.rs-character-card { flex: 1 1 auto; min-width: 0; padding: 20px; display: flex; flex-direction: column; }
+.rs-character-description { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.rs-character-sprites { flex: 0 0 auto; }
+.rs-character-sprites .sprite { display: block; }
 .ability {
 	cursor: pointer;
 	border: 2px solid #4f4f4f;
@@ -37,12 +42,12 @@
         <h3>{{rsT("Select your hero by clicking on the character you want to play" )}}</h3>
       </v-flex>
     </v-layout>
-    <v-layout row wrap>
-      <v-flex style="padding: 10px" xs4 v-for="(sprite, index) in playerSprites" :key="index">
+    <v-layout row wrap class="rs-character-grid">
+      <v-flex style="padding: 10px" xs12 sm6 md4 v-for="(sprite, index) in playerSprites" :key="index">
         <!-- Card representing player class -->
-        <v-card style="padding: 25px">
+        <v-card class="rs-character-card">
           <!-- Class name and short description  -->
-          <v-layout row>
+          <v-layout row class="rs-character-description">
             <div>
               <h3>{{rsT(sprite.name)}}</h3>
               <p>{{rsT(sprite.description)}}</p>
@@ -74,12 +79,14 @@
           <v-layout row>
             <h5>{{rsT("Characters" )}}</h5>
           </v-layout>
-          <v-layout row>
-            <v-flex class="mr-2 ml-2" xs1 v-for="id in sprite.sprites" :key="id">
+          <v-layout row wrap class="rs-character-sprites">
+            <v-flex class="mr-2 ml-2" style="flex: 0 0 auto" v-for="id in sprite.sprites" :key="id">
               <img
                 v-on:click="selectSprite(id)"
                 v-bind:class="{spriteIsSelected : (selectedSprite === id), sprite : (selectedSprite !== id)}"
                 :src="getPlayerSpriteImage(id)"
+                :alt="rsT(sprite.name)"
+                :title="rsT('Select a character sprite to begin.')"
               >
             </v-flex>
           </v-layout>

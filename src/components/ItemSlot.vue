@@ -29,7 +29,7 @@
     </v-card>
     <p class="text-xs-center ma-0">{{rsT(item.getAction())}} {{rsT(item.name || item.type)}}</p>
   </v-tooltip>
-  <v-card v-else width="40px" height="40px">
+  <v-card v-else width="40px" height="40px" :title="rsT(slotLabel || 'Empty equipment slot') + ' — ' + rsT('Empty equipment slot')">
     <v-layout column justify-center align-center fill-height>
       <div class="item_slot pa-0 ma-0">
         <img
@@ -46,7 +46,7 @@
 
 <script>
 export default {
-	props: ['item', 'altSprite', 'tooltipConfiguration'],
+	props: ['item', 'altSprite', 'tooltipConfiguration', 'slotLabel'],
 	methods: {
 		getInventorySprite(id) {
 			return `images/inventory_sprites/${id}.png`

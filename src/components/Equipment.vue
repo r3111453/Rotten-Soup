@@ -9,14 +9,14 @@
           :item="equipment.head"
           altSprite="images/equipment_placeholders/head.png"
           :tooltip-configuration="{top: true}"
-          index="head"
+          index="head" slot-label="Head"
         />
       </div>
       <div class="filler">
         <item-slot
           :item="equipment.ammo"
           altSprite="images/equipment_placeholders/quiver.png"
-          index="ammo"
+          index="ammo" slot-label="Ammo"
           :tooltip-configuration="{right: true}"
         />
       </div>
@@ -28,7 +28,7 @@
         <item-slot
           :item="equipment.weapon"
           altSprite="images/equipment_placeholders/sword.png"
-          index="weapon"
+          index="weapon" slot-label="Weapon"
           :tooltip-configuration="{left: true}"
         />
       </div>
@@ -36,7 +36,7 @@
         <item-slot
           :item="equipment.torso"
           altSprite="images/equipment_placeholders/chest-armor.png"
-          index="torso"
+          index="torso" slot-label="Torso"
           :tooltip-configuration="{right: true}"
         />
       </div>
@@ -48,7 +48,7 @@
         <item-slot
           :item="equipment.ring"
           altSprite="images/equipment_placeholders/ring.png"
-          index="weapon"
+          index="weapon" slot-label="Ring"
           :tooltip-configuration="{left: true}"
         />
       </div>
@@ -56,7 +56,7 @@
         <item-slot
           :item="equipment.legs"
           altSprite="images/equipment_placeholders/leg-pants.png"
-          index="legs"
+          index="legs" slot-label="Legs"
           :tooltip-configuration="{right: true}"
         />
       </div>
@@ -68,7 +68,7 @@
         <item-slot
           :item="equipment.boots"
           altSprite="images/equipment_placeholders/boots.png"
-          index="boots"
+          index="boots" slot-label="Boots"
           :tooltip-configuration="{right: true}"
         />
       </div>

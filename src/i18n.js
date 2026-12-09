@@ -188,12 +188,15 @@ export default {
     rsT(value) {
       if (state.language !== 'zh-TW' || typeof value !== 'string') return value
       const translated = lookup[value.toLowerCase()]
+      const normalized = value.trim().replace(/\s+/g, ' ')
       if (translated !== undefined) return translated
-      let match = /^(\d+) tiles?$/i.exec(value)
+      const normalizedTranslation = lookup[normalized.toLowerCase()]
+      if (normalizedTranslation !== undefined) return normalizedTranslation
+      let match = /^(\d+) tiles?$/i.exec(normalized)
       if (match) return `${match[1]} 格`
-      match = /^\+(\d+) STR for (\d+) moves?$/i.exec(value)
+      match = /^\+(\d+) STR for (\d+) moves?$/i.exec(normalized)
       if (match) return `力量 +${match[1]}，持續 ${match[2]} 次行動`
-      match = /^(.+) corpse$/i.exec(value)
+      match = /^(.+) corpse$/i.exec(normalized)
       if (match && lookup[match[1].toLowerCase()] !== undefined) return `${lookup[match[1].toLowerCase()]}的屍體`
       return value
     },

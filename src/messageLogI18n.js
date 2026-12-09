@@ -54,7 +54,7 @@ const verbs = { slashed: '斬擊', stabbed: '刺擊', gutted: '剖擊', sliced: 
 
 export function translateMessage(message, lookup = value => value) {
   if (typeof message !== 'string') return message
-  const text = message.trim()
+  const text = message.trim().replace(/\s+/g, ' ')
   const exact = lookup(text)
   if (exact !== text && exact !== undefined) return exact
   if (Object.prototype.hasOwnProperty.call(fixed, text)) return fixed[text]

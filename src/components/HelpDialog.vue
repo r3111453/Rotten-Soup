@@ -251,7 +251,9 @@ export default {
                 { key: 'F', label: 'Fire a ranged weapon' },
                 { key: 'Enter', label: 'Confirm target' },
                 { key: 'X', label: 'Examine the area' },
-                { key: 'Esc', label: 'Cancel / close' }
+                { key: 'Esc', label: 'Cancel targeting / close inventory or spellbook' },
+                { key: '< / >', label: 'Use a ladder (stand on it first)' },
+                { key: '1–9 (dialogue)', label: 'Choose a dialogue option' }
             ],
 			cheatSheet: [
 				{ code: '.|5', description: 'Rest for a turn' },
@@ -264,7 +266,13 @@ export default {
 				{ code: 'm|s', description: 'Open spellbook' },
 				{ code: 'i', description: 'Open inventory' },
 				{ code: 'z', description: 'Cast a spell' },
-				{ code: 'x', description: 'Examine the area' }
+				{ code: 'x', description: 'Examine the area' },
+                { code: 'D (inventory)', description: 'Drop the selected item' },
+                { code: 'E / Enter (menus)', description: 'Confirm or use the selected item / spell' },
+                { code: '1–9 (dialogue)', description: 'Choose a dialogue option' },
+                { code: 'Tab / = / (targeting)', description: 'Cycle visible enemies while targeting' },
+                { code: 'Enter / . / Numpad 5 (targeting)', description: 'Confirm ranged attack or spell' },
+                { code: 'Shift + /', description: 'Open the help screen' }
 			]
 		}
 	},
@@ -291,6 +299,6 @@ code {
 .rs-quick-keys { background: #292929; padding: 12px; border-radius: 4px; }
 .rs-quick-key-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
 .rs-quick-key { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: break-word; }
-.rs-quick-key code { flex-shrink: 0; white-space: nowrap; }
+.rs-quick-key code { flex-shrink: 0; max-width: 58%; white-space: normal; overflow-wrap: break-word; }
 @media (max-width: 600px) { .rs-quick-key-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

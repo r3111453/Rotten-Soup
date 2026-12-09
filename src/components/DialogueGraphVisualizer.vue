@@ -1,5 +1,5 @@
 <template >
-	<network ref="network" class="network" :nodes="nodes" :edges="edges" :options="options" />
+	<network ref="network" class="network" :nodes="localizedNodes" :edges="localizedEdges" :options="options" />
 </template>
 
 <script>
@@ -16,6 +16,10 @@ let nodes = visualizationData.nodes.map(node => {
 export default {
 	components: {
 		Network
+	},
+	computed: {
+		localizedNodes() { return this.nodes.map(node => ({ ...node, label: this.rsT(node.label) })) },
+		localizedEdges() { return this.edges.map(edge => ({ ...edge, label: this.rsT(edge.label) })) }
 	},
 	data() {
 		return {

@@ -7,6 +7,7 @@
       {{rsT(getDialogue().getText())}}
     </v-card-text>
     <v-card-text>
+      <div class="rs-dialogue-hint mb-2">{{rsT('Up / Down: Select · E / Enter: Confirm · 1–9: Choose directly')}}</div>
       <v-layout wrap>
         <v-flex xs12 class="ma-1" v-for="(choice, index) in getDialogue().getChoices()" :key="index">
           <v-layout align-center>
@@ -49,6 +50,7 @@ export default {
 </script>
 
 <style lang="css">
+.rs-dialogue-hint { color: #c4c4c4; font-size: 14px; line-height: 1.5; }
 .rs-npc-dialogue {
   max-height: 100%;
   overflow-y: auto;
