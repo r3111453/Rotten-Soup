@@ -29,6 +29,7 @@
     <v-layout row>
       <v-flex xs12>
         <h2>{{rsT("Welcome to Rotten Soup" )}}</h2>
+        <small>原作：Larkenx｜繁中譯製：小樹苗工作室｜Discord：yu_sheng.（末尾的半形「.」也是帳號的一部分）</small>
 
       </v-flex>
     </v-layout>

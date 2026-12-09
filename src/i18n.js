@@ -200,6 +200,8 @@ export default {
       if (match) return `數量：${match[1]}`
       match = /^Effect:\s*\+(\d+) STR for (\d+) moves?$/i.exec(normalized)
       if (match) return `效果：力量 +${match[1]}，持續 ${match[2]} 次行動`
+      match = /^(Mulberry Dungeon|Forest Dungeon)\s*(\d+)$/i.exec(normalized)
+      if (match) return `${lookup[match[1].toLowerCase()]} ${match[2]} 樓`
       return value
     }
   }

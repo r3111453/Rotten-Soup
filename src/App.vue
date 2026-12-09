@@ -4,7 +4,7 @@
 			<router-view></router-view>
 		</v-content>
 		<v-footer app v-if="showFooter">
-			<span class="pl-2">RottenSoup</span>
+			<span class="pl-2">RottenSoup｜繁中譯製：小樹苗工作室｜Discord：yu_sheng.（末尾 . 為帳號一部分）</span>
 			<v-spacer />
 			<v-tooltip top>
 				<v-btn slot="activator" active-class="" @click.native="backToGame()" icon ripple>
