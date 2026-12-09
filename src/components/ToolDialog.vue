@@ -12,10 +12,6 @@
           <h2>{{rsT("Settings" )}}</h2>
         </v-card-text>
         <v-card-text>
-          <v-layout row align-center justify-space-between>
-            <v-flex>{{rsT("Language")}}</v-flex>
-            <v-btn small flat color="yellow darken-4" @click.stop="rsToggleLanguage()">{{rsLanguage === 'zh-TW' ? 'English' : '繁體中文'}}</v-btn>
-          </v-layout>
           <v-layout row>
             <v-flex>{{rsT("1.5x Zoom (May cause screen jittering)" )}}</v-flex>
             <span>

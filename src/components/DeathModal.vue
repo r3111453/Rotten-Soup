@@ -3,44 +3,36 @@
     <v-dialog v-if="playerIsDead()" v-model="deathDialog" persistent max-width="600px">
       <v-card>
         <v-card-text class="text-xs-center">
-          <h1 class="red--text lighten-1">{{rsT("You have died!" )}}</h1>
+          <h1 class="red--text lighten-1">你已死亡！</h1>
         </v-card-text>
         <v-card-text>
           <v-layout>
             <v-flex id="death_text">
-              <div v-if="rsLanguage === 'zh-TW'">
-              你共遊玩 {{cb.turnsTaken}} 回合。<p/>
-              角色等級：{{cb.level}}；力量等級：{{cb.str}}。<p/>
-              學會 {{cb.spells.length}} 種魔法，施法 {{cb.spellsCast}} 次。<p/>
-              造成 {{cb.damageDealt}} 點傷害，受到 {{cb.damageTaken}} 點傷害。<p/>
-              恢復 {{cb.healthRestored}} 點生命值，使用 {{cb.potionsConsumed}} 瓶藥水。<p/>
-              擊敗 {{cb.enemiesKilled}} 名敵人。<p/>
-              探索 {{cb.dungeonsExplored}} 層地下城，開啟 {{cb.chestsOpened}} 個寶箱。
-            </div><div v-else>You played for {{cb.turnsTaken}} turns.
+              你共遊玩 {{cb.turnsTaken}} 回合。
               <p/>
-              You were level {{cb.level}}.
-              Your strength was level {{cb.str}}.
+              角色等級：{{cb.level}}。
+              力量等級：{{cb.str}}。
               <p/>
-              You knew {{formatNoOrMultiple("spell", cb.spells.length, "spells")}}.
-              You casted {{formatNoOrMultiple("spell", cb.spellsCast, "spells")}}.
+              學會 {{cb.spells.length}} 種魔法。
+              施法 {{cb.spellsCast}} 次。
               <p/>
-              You dealt {{cb.damageDealt}} damage. You received {{cb.damageTaken}} damage.
+              造成 {{cb.damageDealt}} 點傷害，受到 {{cb.damageTaken}} 點傷害。
               <p/>
-              You recovered {{formatNoOrMultiple("heath point", cb.healthRestored, "health points")}}.
-              You consumed {{formatNoOrMultiple("potion", cb.potionsConsumed, "potions")}}.
+              恢復 {{cb.healthRestored}} 點生命值。
+              使用 {{cb.potionsConsumed}} 瓶藥水。
               <p/>
-              You defeated {{formatNoOrMultiple("enemy", cb.enemiesKilled, "enemies")}}.
+              擊敗 {{cb.enemiesKilled}} 名敵人。
               <p/>
-              You explored {{formatNoOrMultiple("dungeon floor", cb.dungeonsExplored, "dungeon floors")}}.
-              You looted {{formatNoOrMultiple("treasure chest", cb.chestsOpened, "treasure chests")}}.
+              探索 {{cb.dungeonsExplored}} 層地下城。
+              開啟 {{cb.chestsOpened}} 個寶箱。
               <p/>
-            </div></v-flex>
+            </v-flex>
           </v-layout>
         </v-card-text>
         <v-card-actions>
           <img src="images/death_icons/tombstone.png" width="100px" height="100px">
           <v-spacer/>
-          <v-btn color="green darken-3" raised @click.stop="startNewGame()">{{rsT("Play Again" )}}</v-btn>
+          <v-btn color="green darken-3" raised @click.stop="startNewGame()">再次遊玩</v-btn>
           <v-spacer/>
           <img src="images/death_icons/hasty-grave.png" width="120px" height="100px">
         </v-card-actions>

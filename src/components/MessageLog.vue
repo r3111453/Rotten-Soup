@@ -1,10 +1,10 @@
 <template>
-	<div id="console_container" ref="consoleContainer">
-		<div v-for="(message, index) in messages" v-bind:key="'message-' + index">
+	<div id="console_container">
+		<div v-for="(message, index) in messages" v-bind:key="index">
 			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{displayMessage(message[0])}}</b>
 		</div>
 		<!-- Temporary log item for displaying info that isn't stored (examine text, or "this is blocked")  -->
-		<div v-for="(message, index) in tempMessages" :key="'temp-' + index">
+		<div v-for="(message, index) in tempMessages" :key="index+1*-1">
 			<v-icon style="font-size: 14px;">fas fa-angle-left</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{displayMessage(message[0])}}</b>
 		</div>
 	</div>
@@ -77,8 +77,7 @@ export default {
 				t--
 				return (-c / 2) * (t * (t - 2) - 1) + b
 			}
-			let elem = this.$refs.consoleContainer
-			if (!elem) return
+			let elem = document.getElementById('console_container')
 			const scrollTo = (element, to, duration) => {
 				let start = element.scrollTop,
 					change = to - start,
@@ -102,16 +101,12 @@ export default {
 
 <style>
 #console_container {
-	overflow-y: auto;
-	overflow-x: hidden;
-	line-height: 1.45;
+	overflow-y: hidden;
 	width: 100%;
 	min-height: 510px;
 	max-height: 510px;
 	background-color: #1e1f1f;
 	font-size: 14px;
-	word-break: break-word;
-	overflow-wrap: break-word;
 	font-style: normal;
 	font-weight: normal;
 	background-color: inherit;

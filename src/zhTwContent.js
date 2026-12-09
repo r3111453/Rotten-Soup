@@ -1,4 +1,4 @@
-// V0.7: presentation-only translations; game data and identifiers remain unchanged.
+// Traditional Chinese display dictionary. Game IDs are unchanged.
 export default {
   "Bartender": "酒保",
   "Drunken Dwarf": "醉酒矮人",
