@@ -25,6 +25,14 @@
           <h2 class="pa-1">{{rsT("Controls" )}}</h2>
         </v-card-text>
         <v-card-text>
+          <div class="rs-quick-keys mb-3">
+            <b>{{rsT('Common shortcuts')}}</b>
+            <div class="rs-quick-key-grid mt-2">
+              <div v-for="entry in quickKeys" :key="entry.key" class="rs-quick-key">
+                <code>{{rsT(entry.key)}}</code><span>{{rsT(entry.label)}}</span>
+              </div>
+            </div>
+          </div>
           <v-expansion-panel>
             <v-expansion-panel-content>
               <div
@@ -54,12 +62,12 @@
                       :key="index"
                     >
                       <v-flex xs6>
-                        <v-layout justify-start>
+                        <v-layout justify-start wrap>
                           <div
                             v-for="code in cheat.code.split('|')"
                             :key="code"
                           >
-                            <code class="mr-2 text-xs-center">{{code}}</code>
+                            <code class="mr-2 text-xs-center">{{rsT(code)}}</code>
                           </div>
                         </v-layout>
                       </v-flex>
@@ -129,7 +137,7 @@
                       <pre> h-+-l        4-5-6   </pre>
                       <pre> / | \        / | \   </pre>
                       <pre>b  j  n      1  2  3  </pre>
-                      <pre>vi-keys     numberpad </pre>
+                      <pre>{{rsT("vi-keys     numberpad")}}</pre>
                     </v-container>
                     <p>
                       {{rsT("When in targeting mode, you can use these keys to switch to different tiles. Press" )}}
@@ -231,6 +239,20 @@ export default {
 	data() {
 		return {
 			helpDialog: false,
+            quickKeys: [
+                { key: 'Arrow keys', label: 'Move / melee attack' },
+                { key: 'Tab', label: 'Autoexplore' },
+                { key: 'G', label: 'Pick up an item' },
+                { key: 'I', label: 'Open inventory' },
+                { key: 'E + ↑↓←→', label: 'Interact with entity in a direction' },
+                { key: '.', label: 'Rest for a turn' },
+                { key: 'S', label: 'Open spellbook' },
+                { key: 'Z', label: 'Cast a spell' },
+                { key: 'F', label: 'Fire a ranged weapon' },
+                { key: 'Enter', label: 'Confirm target' },
+                { key: 'X', label: 'Examine the area' },
+                { key: 'Esc', label: 'Cancel / close' }
+            ],
 			cheatSheet: [
 				{ code: '.|5', description: 'Rest for a turn' },
 				{ code: ',|g', description: 'Pick up an item' },
@@ -239,7 +261,7 @@ export default {
 				{ code: '<|>|+|-', description: 'Use a ladder' },
 				{ code: 'tab|Numpad-0', description: 'Autoexplore' },
 				{ code: 'f', description: 'Fire a ranged weapon' },
-				{ code: 'Z|m|s', description: 'Open spellbook' },
+				{ code: 'm|s', description: 'Open spellbook' },
 				{ code: 'i', description: 'Open inventory' },
 				{ code: 'z', description: 'Cast a spell' },
 				{ code: 'x', description: 'Examine the area' }
@@ -263,4 +285,12 @@ code {
 	background-color: #1e1f1f !important;
 	color: white !important;
 }
+</style>
+
+<style scoped>
+.rs-quick-keys { background: #292929; padding: 12px; border-radius: 4px; }
+.rs-quick-key-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.rs-quick-key { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: break-word; }
+.rs-quick-key code { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 600px) { .rs-quick-key-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

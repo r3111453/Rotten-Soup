@@ -49,14 +49,14 @@
 									<v-text-field append-icon="sync" @click:append="() => createNewSeed()" :label="rsT('Seed')" v-model="seed" />
 								</v-flex>
 								<v-flex xs3>
-									<v-text-field :rules="[value => !!value || 'You must give a distance between the cells!']" :label="rsT('Distance between cells')" v-model="distanceBetweenCells" />
+									<v-text-field :rules="[value => !!value || rsT('You must give a distance between the cells!')]" :label="rsT('Distance between cells')" v-model="distanceBetweenCells" />
 								</v-flex>
 
 								<v-flex xs2>
 									<v-checkbox :label="rsT('Islands')" v-model="islands"></v-checkbox>
 								</v-flex>
 								<v-flex xs3>
-									<v-select :disabled="!islands" :label="rsT('Distance function')" :items="distanceFunctions" v-model="distanceFunction"></v-select>
+									<v-select :disabled="!islands" :label="rsT('Distance function')" :items="distanceFunctions.map(value => ({ text: rsT(value), value }))" v-model="distanceFunction"></v-select>
 								</v-flex>
 							</v-layout>
 						</v-container>
@@ -94,8 +94,8 @@ export default {
 			rerenderOnZoomChange: true,
 			seed: '6zPFSoo0',
 			sizeRules: [
-				value => !!value || 'This field is required!',
-				value => parseInt(value, 10) >= 100 || 'This field must be at least 100px!'
+				value => !!value || this.rsT('This field is required!'),
+				value => parseInt(value, 10) >= 100 || this.rsT('This field must be at least 100px!')
 			]
 		}
 	},

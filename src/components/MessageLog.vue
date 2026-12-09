@@ -1,5 +1,5 @@
 <template>
-	<div id="console_container">
+	<div id="console_container" ref="consoleContainer">
 		<div v-for="(message, index) in messages" v-bind:key="'message-' + index">
 			<v-icon style="font-size: 14px;">fas fa-angle-right</v-icon><b class="pl-2" v-bind:style="{color : message[1]}">{{displayMessage(message[0])}}</b>
 		</div>
@@ -77,7 +77,8 @@ export default {
 				t--
 				return (-c / 2) * (t * (t - 2) - 1) + b
 			}
-			let elem = document.getElementById('console_container')
+			let elem = this.$refs.consoleContainer
+			if (!elem) return
 			const scrollTo = (element, to, duration) => {
 				let start = element.scrollTop,
 					change = to - start,
@@ -101,7 +102,9 @@ export default {
 
 <style>
 #console_container {
-	overflow-y: hidden;
+	overflow-y: auto;
+	overflow-x: hidden;
+	line-height: 1.45;
 	width: 100%;
 	min-height: 510px;
 	max-height: 510px;

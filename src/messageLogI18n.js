@@ -62,14 +62,14 @@ export function translateMessage(message, lookup = value => value) {
   const name = value => {
     const raw = value.trim().replace(/^(?:a|an|the|some)\s+/i, '')
     const key = raw.toLowerCase()
-    if (Object.prototype.hasOwnProperty.call(names, key)) return names[key]
     const known = lookup(raw)
     if (known !== raw && known !== undefined) return known
+    if (Object.prototype.hasOwnProperty.call(names, key)) return names[key]
     const corpse = /^(.+) corpse$/i.exec(raw)
     if (corpse) return `${name(corpse[1])}的屍體`
     return raw
   }
-  const list = value => value.split(/,\s*|\s+and\s+/i).map(name).join('、')
+  const list = value => value.split(/,\s*(?:and\s+)?|\s+and\s+/i).filter(part => part.trim()).map(name).join('、')
   const degree = value => value === 'extreme' ? '劇烈' : '些許'
   // Each pattern mirrors a message emitted by the current game source.
   const rules = [

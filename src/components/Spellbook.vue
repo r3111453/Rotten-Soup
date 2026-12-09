@@ -1,6 +1,7 @@
 <style>
 #spellbook {
 	background-color: #303030;
+	overflow-y: auto;
 }
 
 #active_spell {
@@ -11,6 +12,8 @@ code {
 	background-color: #424242;
 	color: white;
 }
+
+.rs-spell-description { overflow-wrap: break-word; line-height: 1.5; }
 
 .selected_spell {
 	/* background-color: #294646 !important; */
@@ -77,7 +80,7 @@ code {
               <v-card
                 class="ma-2 pa-3"
                 width="300px"
-                height="200px"
+                min-height="200px"
                 :class="{selected_spell: spell === selectedSpellSlot.spell, unselected_spell: spell !== selectedSpellSlot.spell}"
                 @click.native="selectSpellAtIndex(index)"
               >
@@ -96,7 +99,7 @@ code {
                     </v-flex>
                   </v-layout>
                   <v-layout justify-center align-center column fill-height>
-                    <span class="pa-2">{{rsT(spell.hoverInfo)}}</span>
+                    <span class="pa-2 rs-spell-description">{{rsT(spell.hoverInfo)}}</span>
                   </v-layout>
                   <v-card-actions>
                     <v-chip

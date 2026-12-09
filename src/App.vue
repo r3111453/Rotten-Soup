@@ -81,6 +81,10 @@ export default {
 </script>
 
 <style>
+html[lang="zh-TW"] .application {
+	font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+}
+
 .black {
 	background-color: black;
 }
