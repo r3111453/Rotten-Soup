@@ -81,7 +81,38 @@ export function translateMessage(message, lookup = value => value) {
     if (complete !== value.trim() && complete !== undefined) return complete
     const single = lookup(raw)
     if (single !== raw && single !== undefined) return single
-    return value.split(/,\s*(?:and\s+)?|\s+and\s+/i).filter(part => part.trim()).map(name).join('、')
+    // Keep punctuation inside known proper names when translating a list.
+    // Capture separators, so a name such as "Chasm, Ravager of the Covenant"
+    // can be looked up as a whole even when other items follow it.
+    const tokens = value.trim().split(/(,\s*(?:and\s+)?|\s+and\s+)/i)
+    const result = []
+    for (let i = 0; i < tokens.length;) {
+      let found = false
+      for (let j = tokens.length - 1; j >= i; j -= 2) {
+        const candidate = tokens.slice(i, j + 1).join('').trim()
+        const isKnown = term => {
+          const bare = term.replace(/^(?:a|an|the|some)\s+/i, '')
+          const fullTranslation = lookup(term)
+          const bareTranslation = lookup(bare)
+          return (fullTranslation !== term && fullTranslation !== undefined) ||
+            (bareTranslation !== bare && bareTranslation !== undefined)
+        }
+        // A few source weapon names even end in a comma.
+        const known = isKnown(candidate) ? candidate :
+          (tokens[j + 1] && tokens[j + 1][0] === ',' && isKnown(candidate + ',') ? candidate + ',' : null)
+        if (known !== null) {
+          result.push(name(known))
+          i = j + 2
+          found = true
+          break
+        }
+      }
+      if (!found) {
+        if (tokens[i].trim()) result.push(name(tokens[i]))
+        i += 2
+      }
+    }
+    return result.join('、')
   }
   const degree = value => value.toLowerCase() === 'extreme' ? '劇烈' : '些許'
   // Each pattern mirrors a message emitted by the current game source.

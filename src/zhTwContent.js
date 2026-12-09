@@ -563,5 +563,7 @@ export default {
   "cold cobblestone": "寒地圓石",
   "cobblestone": "圓石",
   "dark cobblestone": "深色圓石",
-  "darker cobblestone": "暗色圓石"
+  "darker cobblestone": "暗色圓石",
+  "graveyard": "墓園",
+  "Rug, Table & Chairs": "地毯、桌子與椅子"
 }

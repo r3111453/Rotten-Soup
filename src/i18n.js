@@ -208,6 +208,12 @@ export default {
       if (match) return `效果：力量 +${match[1]}，持續 ${match[2]} 次行動`
       match = /^(Mulberry Dungeon|Forest Dungeon)\s*(\d+)$/i.exec(normalized)
       if (match) return `${lookup[match[1].toLowerCase()]} ${match[2]} 樓`
+      // Original StrengthBuff description (display only; do not alter buff logic).
+      match = /^(.+) has \+(\d+) Strength for (\d+) turns?$/i.exec(normalized)
+      if (match) {
+        const subject = lookup[normalizeKey(match[1])] || lookup[normalizeKey(match[1].replace(/^(?:a|an|the|some)\s+/i, ''))] || match[1]
+        return `${subject}的力量 +${match[2]}，持續 ${match[3]} 回合`
+      }
       return value
     }
   }
