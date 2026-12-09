@@ -50,6 +50,8 @@ const fixed = {
   "You regenerate 5 health.": '你恢復了 5 點生命值。',
   "You rest for a turn.": '你休息了一回合。'
 }
+const fixedLookup = Object.create(null)
+Object.keys(fixed).forEach(key => { fixedLookup[key.toLowerCase()] = fixed[key] })
 const verbs = { slashed: '斬擊', stabbed: '刺擊', gutted: '剖擊', sliced: '切擊', slapped: '拍擊', smacked: '重擊', whacked: '敲擊', hit: '擊中', attacked: '攻擊' }
 
 export function translateMessage(message, lookup = value => value) {
@@ -57,10 +59,14 @@ export function translateMessage(message, lookup = value => value) {
   const text = message.trim().replace(/\s+/g, ' ')
   const exact = lookup(text)
   if (exact !== text && exact !== undefined) return exact
-  if (Object.prototype.hasOwnProperty.call(fixed, text)) return fixed[text]
+  if (Object.prototype.hasOwnProperty.call(fixedLookup, text.toLowerCase())) return fixedLookup[text.toLowerCase()]
   // Strip English articles only from name slots; preserve unknown names.
   const name = value => {
-    const raw = value.trim().replace(/^(?:a|an|the|some)\s+/i, '')
+    const full = value.trim()
+    // A proper name may itself begin with an article, e.g. The Vorpal Sword.
+    const fullTranslation = lookup(full)
+    if (fullTranslation !== full && fullTranslation !== undefined) return fullTranslation
+    const raw = full.replace(/^(?:a|an|the|some)\s+/i, '')
     const key = raw.toLowerCase()
     const known = lookup(raw)
     if (known !== raw && known !== undefined) return known
@@ -69,8 +75,15 @@ export function translateMessage(message, lookup = value => value) {
     if (corpse) return `${name(corpse[1])}的屍體`
     return raw
   }
-  const list = value => value.split(/,\s*(?:and\s+)?|\s+and\s+/i).filter(part => part.trim()).map(name).join('、')
-  const degree = value => value === 'extreme' ? '劇烈' : '些許'
+  const list = value => {
+    const raw = value.trim().replace(/^(?:a|an|the|some)\s+/i, '')
+    const complete = lookup(value.trim())
+    if (complete !== value.trim() && complete !== undefined) return complete
+    const single = lookup(raw)
+    if (single !== raw && single !== undefined) return single
+    return value.split(/,\s*(?:and\s+)?|\s+and\s+/i).filter(part => part.trim()).map(name).join('、')
+  }
+  const degree = value => value.toLowerCase() === 'extreme' ? '劇烈' : '些許'
   // Each pattern mirrors a message emitted by the current game source.
   const rules = [
     [/^(.+?) (slashed|stabbed|gutted|sliced|slapped|smacked|whacked|hit) (.+?) with (.+?) and dealt (\d+) damage\.$/i, (_, a, v, b, w, d) => `${name(a)}使用${name(w)}${verbs[v.toLowerCase()]}${name(b)}，造成 ${d} 點傷害。`],

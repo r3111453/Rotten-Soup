@@ -104,10 +104,10 @@
                       <b>{{rsT("Targeting" )}}</b>
                     </p>{{rsT("In targeting mode, you can select a tile to cast a spell or shoot a projectile so long as it's within range. By default, targeting will select the nearest enemy. You can change the selected tile with the standard" )}}
                     <code>{{rsT("movement" )}}</code> {{rsT("keys. You can also cycle through enemies in view with" )}}
-                    <code>tab</code>,
+                    <code>Tab</code>,
                     <code>=</code>{{rsT(", and" )}}
                     <code>/</code>{{rsT(". You cannot select a tile that is blocked or out of your line of sight. Pressing" )}}
-                    <code>escape</code> {{rsT("will cancel your spell or ranged attack." )}}
+                    <code>Esc</code> {{rsT("will cancel your spell or ranged attack." )}}
                   </v-container>
                 </v-card-text>
               </v-card>
@@ -135,7 +135,7 @@
                       {{rsT("When in targeting mode, you can use these keys to switch to different tiles. Press" )}}
                       <code>x</code> {{rsT("to examine your surroundings. Press" )}}
                       <code>x</code> {{rsT("or" )}}
-                      <code>escape</code> {{rsT("to leave the examine mode." )}}
+                      <code>Esc</code> {{rsT("to leave the examine mode." )}}
                     </p>
                   </v-container>
                 </v-card-text>
@@ -173,7 +173,7 @@
                     <p>
                       {{rsT("To pick up items off the ground, press" )}}
                       <code>,</code> {{rsT("or" )}}
-                      <code>g</code>.
+                      <code>g</code>。
                     </p>
                     <p>
                       {{rsT("To rest for a turn and restore a little health, press" )}}
@@ -205,7 +205,7 @@
                       <code>i</code>{{rsT(". From here, you can use the movement keys to go back and forth between items. You can then press" )}}
                       <code>d</code> {{rsT("to drop the selected item, or either" )}}
                       <code>e</code> {{rsT("or" )}}
-                      <code>enter</code> {{rsT("to interact with the selected item. Detailed information about the item will be shown in the view in the upper right." )}}
+                      <code>Enter</code> {{rsT("to interact with the selected item. Detailed information about the item will be shown in the view in the upper right." )}}
                     </p>
                   </v-container>
                 </v-card-text>

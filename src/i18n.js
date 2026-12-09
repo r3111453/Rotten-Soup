@@ -57,8 +57,8 @@ const dictionary = {
   "Cancel": "取消",
   "press": "按下",
   "or": "或",
-  "to set active spell": "以設定目前魔法",
-  "to drop. press": "丟棄，按下",
+  "to set active spell": "設定目前使用的魔法",
+  "to drop. press": "丟棄物品；按下",
   "to interact": "互動",
   "Floor": "樓層",
   "Width": "寬度",
@@ -92,31 +92,31 @@ const dictionary = {
   "Open inventory": "開啟背包",
   "Cast a spell": "施放魔法",
   "Examine the area": "查看周遭",
-  "To cast a spell, first select a spell from your spellbook by opening it with": "若要施法，請先按下",
-  ". Then, you can press": "開啟魔法書並選擇魔法，接著按下",
-  "to cast the selected spell. If your spell is targeted, you will enter targeting mode.": "施放所選魔法。若需要指定目標，將進入瞄準模式。",
+  "To cast a spell, first select a spell from your spellbook by opening it with": "若要施放魔法，先按下",
+  ". Then, you can press": "開啟魔法書，選擇想施放的魔法，再按下",
+  "to cast the selected spell. If your spell is targeted, you will enter targeting mode.": "即可施放選定的魔法。若該魔法需要指定目標，將進入瞄準模式。",
   "If you have a ranged weapon and proper ammunition equipped, press": "裝備遠程武器及適當彈藥後，按下",
-  "to enter targeting mode to fire your ranged weapon.": "進入瞄準模式並射擊。",
-  "In targeting mode, you can select a tile to cast a spell or shoot a projectile so long as it's within range. By default, targeting will select the nearest enemy. You can change the selected tile with the standard": "瞄準時可選擇射程內的格子施法或射擊，預設會選擇最近的敵人。你可以使用一般",
+  "to enter targeting mode to fire your ranged weapon.": "即可進入遠程武器瞄準模式。",
+  "In targeting mode, you can select a tile to cast a spell or shoot a projectile so long as it's within range. By default, targeting will select the nearest enemy. You can change the selected tile with the standard": "瞄準時，可在射程內選擇格子施法或射擊；預設會鎖定最近的敵人。你可以使用一般",
   "keys. You can also cycle through enemies in view with": "按鍵切換目標格子，也可以使用",
   ", and": "以及",
   ". You cannot select a tile that is blocked or out of your line of sight. Pressing": "切換視野內的敵人。無法選擇被阻擋或視野外的格子。按下",
   "will cancel your spell or ranged attack.": "即可取消施法或遠程攻擊。",
-  "You can move with arrow keys, the numpad, or vi keys. You can move in all 8 directions.": "可使用方向鍵、數字鍵盤或 vi 按鍵往八個方向移動。",
+  "You can move with arrow keys, the numpad, or vi keys. You can move in all 8 directions.": "可使用方向鍵、數字鍵盤或 vi 按鍵，朝八個方向移動。",
   "When in targeting mode, you can use these keys to switch to different tiles. Press": "瞄準時可用這些按鍵切換目標格子。按下",
   "to examine your surroundings. Press": "查看周遭。按下",
   "to leave the examine mode.": "離開查看模式。",
-  "To fight an enemy with your fists or melee weapon, simply": "若要以拳頭或近戰武器攻擊敵人，只要",
-  "into a tile where they are standing.": "到敵人所在的格子即可。",
+  "To fight an enemy with your fists or melee weapon, simply": "若要用拳頭或近戰武器攻擊敵人，只需",
+  "into a tile where they are standing.": "到敵人所在的格子即可發動攻擊。",
   "To pick up items off the ground, press": "若要拾取地面物品，按下",
   "To rest for a turn and restore a little health, press": "若要休息一回合並恢復少量生命值，按下",
-  "on the numpad.": "（數字鍵盤）。",
+  "on the numpad.": "（數字鍵盤上的按鍵）。",
   "To climb ladders, press either": "若要上下梯子，按下",
   "to use a ladder.": "即可使用梯子。",
   "You can open the inventory screen by pressing": "按下",
-  ". From here, you can use the movement keys to go back and forth between items. You can then press": "開啟背包。可以使用移動鍵切換物品，接著按下",
-  "to drop the selected item, or either": "丟棄選取的物品，或按下",
-  "to interact with the selected item. Detailed information about the item will be shown in the view in the upper right.": "與選取物品互動。詳細物品資訊顯示於右上方。",
+  ". From here, you can use the movement keys to go back and forth between items. You can then press": "即可開啟背包。使用移動鍵切換物品，再按下",
+  "to drop the selected item, or either": "丟棄所選物品，或按下",
+  "to interact with the selected item. Detailed information about the item will be shown in the view in the upper right.": "對所選物品進行操作。詳細物品資訊會顯示於右上方。",
   "movement": "移動",
   "move": "移動",
   "Minor Heal": "初級治療術",
@@ -198,6 +198,12 @@ export default {
       if (match) return `傷害：${match[1]}${match[2] ? ` 射程：${match[2]}` : ''}`
       match = /^Quantity:\s*(\d+)$/i.exec(normalized)
       if (match) return `數量：${match[1]}`
+      match = /^(?:Effect:\s*)?Heals for (\d+) HP$/i.exec(normalized)
+      if (match) return `${/^Effect:/i.test(normalized) ? '效果：' : ''}恢復 ${match[1]} 點生命值`
+      match = /^(?:Effect:\s*)?Restores (\d+) mana$/i.exec(normalized)
+      if (match) return `${/^Effect:/i.test(normalized) ? '效果：' : ''}恢復 ${match[1]} 點魔力`
+      match = /^Defen[cs]e:\s*(\d+)$/i.exec(normalized)
+      if (match) return `防禦：${match[1]}`
       match = /^Effect:\s*\+(\d+) STR for (\d+) moves?$/i.exec(normalized)
       if (match) return `效果：力量 +${match[1]}，持續 ${match[2]} 次行動`
       match = /^(Mulberry Dungeon|Forest Dungeon)\s*(\d+)$/i.exec(normalized)
