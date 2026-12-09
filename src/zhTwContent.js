@@ -1,4 +1,4 @@
-// V0.6: presentation-only translations; game data and identifiers remain unchanged.
+// V0.7: presentation-only translations; game data and identifiers remain unchanged.
 export default {
   "Bartender": "酒保",
   "Drunken Dwarf": "醉酒矮人",
@@ -338,5 +338,35 @@ export default {
   "1–9 (dialogue)": "1–9（對話）",
   "Tab / = / (targeting)": "Tab／=／/（瞄準）",
   "Enter / . / Numpad 5 (targeting)": "Enter／.／數字鍵盤 5（瞄準）",
-  "Drop the selected item": "丟棄選取的物品"
+  "Drop the selected item": "丟棄選取的物品",
+  "Quick controls": "快捷操作",
+  "Collapse": "收合",
+  "Expand": "展開",
+  "Northwest": "左上",
+  "North": "上方",
+  "Northeast": "右上",
+  "West": "左方",
+  "Rest": "休息",
+  "East": "右方",
+  "Southwest": "左下",
+  "South": "下方",
+  "Southeast": "右下",
+  "Pick up": "拾取",
+  "Interact": "互動",
+  "Use ladder": "使用梯子",
+  "Cast spell": "施法",
+  "Ranged attack": "遠攻",
+  "Examine": "查看",
+  "Next target": "下一目標",
+  "Use / equip": "使用／裝備",
+  "Set active spell": "設定魔法",
+  "Choose option": "確認選項",
+  "Move or choose an action": "選擇方向或操作。",
+  "Choose an adjacent direction": "選擇互動方向。",
+  "Move the inspection cursor": "移動游標查看周遭。",
+  "Choose a target, then confirm": "選擇目標後確認。",
+  "Select an item, then use or equip": "選擇物品後使用或裝備。",
+  "Select a spell, then set it active": "選擇魔法後設定。",
+  "Controls unavailable": "目前無法操作",
+  "Click an option or use Up / Down and Enter": "點選對話選項，或使用方向鍵及 Enter 確認。"
 }
