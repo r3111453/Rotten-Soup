@@ -60,15 +60,18 @@ export function translateMessage(message, lookup = value => value) {
   const exact = lookup(text)
   if (exact !== text && exact !== undefined) return exact
   if (Object.prototype.hasOwnProperty.call(fixedLookup, text.toLowerCase())) return fixedLookup[text.toLowerCase()]
+  // Floor is a UI heading in the shared dictionary, but a physical
+  // surface in message-name slots (including single-item lists).
+  const lookupName = value => /^(?:(?:a|an|the|some)\s+)?floor$/i.test(value.trim()) ? '地板' : lookup(value)
   // Strip English articles only from name slots; preserve unknown names.
   const name = value => {
     const full = value.trim()
     // A proper name may itself begin with an article, e.g. The Vorpal Sword.
-    const fullTranslation = lookup(full)
+    const fullTranslation = lookupName(full)
     if (fullTranslation !== full && fullTranslation !== undefined) return fullTranslation
     const raw = full.replace(/^(?:a|an|the|some)\s+/i, '')
     const key = raw.toLowerCase()
-    const known = lookup(raw)
+    const known = lookupName(raw)
     if (known !== raw && known !== undefined) return known
     if (Object.prototype.hasOwnProperty.call(names, key)) return names[key]
     const corpse = /^(.+) corpse$/i.exec(raw)
@@ -77,9 +80,9 @@ export function translateMessage(message, lookup = value => value) {
   }
   const list = value => {
     const raw = value.trim().replace(/^(?:a|an|the|some)\s+/i, '')
-    const complete = lookup(value.trim())
+    const complete = lookupName(value.trim())
     if (complete !== value.trim() && complete !== undefined) return complete
-    const single = lookup(raw)
+    const single = lookupName(raw)
     if (single !== raw && single !== undefined) return single
     // Keep punctuation inside known proper names when translating a list.
     // Capture separators, so a name such as "Chasm, Ravager of the Covenant"
@@ -92,8 +95,8 @@ export function translateMessage(message, lookup = value => value) {
         const candidate = tokens.slice(i, j + 1).join('').trim()
         const isKnown = term => {
           const bare = term.replace(/^(?:a|an|the|some)\s+/i, '')
-          const fullTranslation = lookup(term)
-          const bareTranslation = lookup(bare)
+          const fullTranslation = lookupName(term)
+          const bareTranslation = lookupName(bare)
           return (fullTranslation !== term && fullTranslation !== undefined) ||
             (bareTranslation !== bare && bareTranslation !== undefined)
         }
